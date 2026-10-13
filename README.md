@@ -11,7 +11,7 @@ DocuPulse is a production-ready, autonomous, AI-driven developer tool built on *
 - **Enterprise Architecture Map (`components/ArchitectureMap.tsx`)**: Interactive AWS serverless pipeline map:
   $$\text{GitHub/GitLab Webhook} \longrightarrow \text{Amazon API Gateway} \longrightarrow \text{AWS Lambda AST Parser} \longrightarrow \text{Amazon Bedrock (Claude 3.5 Sonnet)} \longrightarrow \text{Amazon S3 Spec Vault} \longrightarrow \text{GitHub Checks Guard}$$
 - **Interactive Code Transformation Demo**: Compares developer source route commits with Bedrock-synthesized OpenAPI 3.1 JSON schemas and Playwright test suites.
-- **Corporate Footer**: Inquiries directed to `mudassiralladatkhan@docupulse.tech`.
+- **Corporate Footer**: Inquiries directed to `muffasirkhan@docupulse.tech`.
 
 ### 2. Authentication Screens
 - **Signup (`app/signup/page.tsx`)**: Full Name, Company Name, Team Size selector, password strength meter, and **Business Email Custom Domain Validator** that flags generic consumer domains (`@gmail.com`, etc.) to enforce corporate AWS IAM collaboration.
@@ -70,4 +70,4 @@ npm run start
 ## 🛡️ Enterprise Security & Contact
 - **Encryption**: AES-256 KMS Customer Managed Keys (CMK)
 - **Compliance**: SOC2 Type II, HIPAA, ISO 27001
-- **Contact**: `mudassiralladatkhan@docupulse.tech`
+- **Contact**: `muffasirkhan@docupulse.tech`

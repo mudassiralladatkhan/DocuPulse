@@ -19,11 +19,12 @@ import {
 } from "lucide-react";
 
 export default function SettingsPage() {
-  const [awsRoleArn, setAwsRoleArn] = useState("arn:aws:iam::123456789012:role/DocuPulseBedrockExecutionRole");
-  const [bedrockModel, setBedrockModel] = useState("anthropic.claude-3-5-sonnet");
+  const [anthropicApiKey, setAnthropicApiKey] = useState("sk-ant-api03-live_99a8182b0e9f193c7d6e5a4b3c2d1e0f");
+  const [selectedModel, setSelectedModel] = useState("claude-3-5-sonnet-20241022");
+  const [awsRoleArn, setAwsRoleArn] = useState("arn:aws:iam::123456789012:role/DocuPulseExecutionRole");
   const [s3BucketName, setS3BucketName] = useState("docupulse-specs-acme-prod-useast1");
-  const [kmsKeyArn, setKmsKeyArn] = useState("arn:aws:kms:us-east-1:123456789012:key/cmk-99120-bedrock-docs");
-  const [webhookSecret, setWebhookSecret] = useState("whsec_dp_bedrock_live_99a8182b0e9f193c");
+  const [kmsKeyArn, setKmsKeyArn] = useState("arn:aws:kms:us-east-1:123456789012:key/cmk-99120-claude-docs");
+  const [webhookSecret, setWebhookSecret] = useState("whsec_dp_claude_live_99a8182b0e9f193c");
   const [autoPrBlocker, setAutoPrBlocker] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
@@ -52,10 +53,10 @@ export default function SettingsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            AWS Integration & Engine Settings
+            AI Engine & Cloud Settings
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Configure Amazon Bedrock foundation models, IAM cross-account roles, S3 encrypted vaults, and webhook keys.
+            Configure Anthropic Claude first-party API keys, model tiers, IAM cross-account roles, and S3 spec vaults.
           </p>
         </div>
 
@@ -71,52 +72,75 @@ export default function SettingsPage() {
           ) : (
             <Save className="h-4 w-4" />
           )}
-          <span>{isSaving ? "Validating IAM..." : saveSuccess ? "Saved Successfully!" : "Save AWS Settings"}</span>
+          <span>{isSaving ? "Validating Credentials..." : saveSuccess ? "Saved Successfully!" : "Save Settings"}</span>
         </button>
       </div>
 
       <form onSubmit={handleSaveSettings} className="space-y-6">
-        {/* Section 1: Amazon Bedrock Foundation Model */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 backdrop-blur-xl p-6 space-y-4">
+        {/* Section 1: Anthropic First-Party API Credentials */}
+        <div className="rounded-2xl border border-indigo-500/30 bg-slate-900/90 backdrop-blur-xl p-6 space-y-4 shadow-xl">
           <div className="flex items-center gap-3 pb-3 border-b border-slate-800">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-              <Cpu className="h-5 w-5" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">
-                Amazon Bedrock Foundation Model
-              </h3>
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm font-bold text-white">
+                  Anthropic First-Party API Engine (Claude Console)
+                </h3>
+                <span className="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] font-bold text-indigo-300">
+                  Primary
+                </span>
+              </div>
               <p className="text-xs text-slate-400">
-                Foundation model leveraged for AST route decompilation and Playwright synthesis
+                Direct integration with Anthropic Claude API for AST decompilation, spec translation, and test synthesis
               </p>
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                Target Model ID
+                Anthropic API Key (from Claude Console)
+              </label>
+              <input
+                type="password"
+                value={anthropicApiKey}
+                onChange={(e) => setAnthropicApiKey(e.target.value)}
+                placeholder="sk-ant-api03-..."
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs font-mono text-white focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                Target Claude Foundation Model
               </label>
               <select
-                value={bedrockModel}
-                onChange={(e) => setBedrockModel(e.target.value)}
+                value={selectedModel}
+                onChange={(e) => setSelectedModel(e.target.value)}
                 className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs font-mono text-white focus:border-indigo-500 focus:outline-none"
               >
-                <option value="anthropic.claude-3-5-sonnet">
-                  anthropic.claude-3-5-sonnet (Highest Reasoning & Complex AST parsing)
+                <option value="claude-3-5-sonnet-20241022">
+                  claude-3-5-sonnet-20241022 (Default - Unmatched Code Reasoning & AST Contract Ingestion)
                 </option>
-                <option value="amazon.titan-text-premier-v1">
-                  amazon.titan-text-premier-v1 (AWS Native & Low Latency)
+                <option value="claude-3-5-haiku-20241022">
+                  claude-3-5-haiku-20241022 (High-Throughput Sub-Second Route Drift Checks)
                 </option>
-                <option value="meta.llama3-70b-instruct">
-                  meta.llama3-70b-instruct (Open-Weight Bedrock Integration)
+                <option value="claude-3-opus-20240229">
+                  claude-3-opus-20240229 (Complex Multi-Repo Monolith Architecture Synthesis)
                 </option>
               </select>
             </div>
 
-            <div className="rounded-lg bg-slate-950/80 p-3 border border-slate-800 text-xs text-slate-400 font-mono space-y-1">
-              <div className="text-indigo-400 font-semibold">AWS Bedrock VPC Endpoint:</div>
-              <div>com.amazonaws.us-east-1.bedrock-runtime (Enabled via PrivateLink)</div>
+            <div className="rounded-lg bg-indigo-950/20 p-3 border border-indigo-500/20 text-xs text-slate-300 font-mono space-y-1">
+              <div className="text-indigo-400 font-semibold flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-emerald-400" />
+                Anthropic Zero-Retention Commercial API Active:
+              </div>
+              <div className="text-slate-400 text-[11px]">
+                Customer prompts and AST snippets sent to api.anthropic.com are never retained or used for model retraining.
+              </div>
             </div>
           </div>
         </div>

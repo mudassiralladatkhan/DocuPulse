@@ -42,7 +42,7 @@ export default function LandingPage() {
         {/* Release badge */}
         <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-950/40 px-3.5 py-1.5 text-xs font-semibold text-indigo-300 backdrop-blur-md mb-8 hover:border-indigo-400 transition-colors">
           <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
-          <span>DocuPulse 2.0 Native Bedrock Engine is Live</span>
+          <span>DocuPulse 2.0 Powered by Anthropic Claude 3.5 Sonnet</span>
           <span className="h-1 w-1 rounded-full bg-indigo-400"></span>
           <span className="text-slate-400">Read Specs &rarr;</span>
         </div>
@@ -57,7 +57,7 @@ export default function LandingPage() {
 
         {/* Subtitle */}
         <p className="mt-6 text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-          The autonomous, AI-driven developer platform built on Amazon Bedrock. When you push code, background agents detect route changes, update OpenAPI specs, and synthesize full integration tests in your CI/CD pipeline.
+          The autonomous developer platform powered by Anthropic Claude 3.5 Sonnet. When you push code, Claude background agents decompile AST route changes, generate live OpenAPI 3.1 specs, and synthesize full Playwright integration tests directly in your CI/CD pipeline.
         </p>
 
         {/* Hero CTAs */}
@@ -86,11 +86,11 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle className="h-4 w-4 text-emerald-400" />
-            <span>Amazon Bedrock Foundation Models</span>
+            <span>Anthropic Claude 3.5 Sonnet Engine</span>
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle className="h-4 w-4 text-emerald-400" />
-            <span>SOC2 Type II & VPC Isolated</span>
+            <span>SOC2 Type II & Zero Model Training</span>
           </div>
         </div>
 
@@ -184,11 +184,11 @@ export default function LandingPage() {
                   Agentic Test Generation
                 </h3>
                 <span className="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] font-bold text-indigo-300 uppercase">
-                  Bedrock Powered
+                  Claude 3.5 Sonnet
                 </span>
               </div>
               <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                Bedrock foundation models infer edge cases, authorization rules, payload boundaries, and race conditions. Instantly compiles Jest, Playwright, and PyTest suites that execute before merge.
+                Anthropic Claude 3.5 Sonnet infers edge cases, authentication matrices, payload boundaries, and race conditions. Instantly compiles Jest, Playwright, and PyTest suites that run before merge.
               </p>
             </div>
             <ul className="space-y-2.5 pt-4 border-t border-indigo-900/50 text-xs text-slate-200 font-mono">
@@ -259,6 +259,149 @@ export default function LandingPage() {
         </div>
 
         <LiveActivityFeed limit={4} showControls={true} />
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-400 border border-indigo-500/20 mb-3">
+            <Zap className="h-3.5 w-3.5" />
+            Transparent Developer Pricing
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Predictable Plans for Modern Engineering Teams
+          </h2>
+          <p className="mt-3 text-base text-slate-400">
+            Start free with GitHub. Scale seamlessly as your route trees and microservices expand.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          {/* Plan 1: Developer Hobby */}
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 flex flex-col justify-between hover:border-slate-700 transition-all">
+            <div>
+              <div className="text-xs font-mono font-semibold uppercase text-slate-400 mb-2">Hobby Developer</div>
+              <div className="flex items-baseline gap-1 mb-4">
+                <span className="text-4xl font-extrabold text-white">$0</span>
+                <span className="text-xs text-slate-400">/ forever free</span>
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed mb-6">
+                Perfect for independent developers and side-projects requiring automatic OpenAPI generation.
+              </p>
+              <ul className="space-y-3 text-xs text-slate-300">
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-emerald-400" />
+                  <span>Up to 2 connected repositories</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-emerald-400" />
+                  <span>100 endpoints tracked</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-emerald-400" />
+                  <span>Claude 3.5 Haiku AST parser</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-emerald-400" />
+                  <span>OpenAPI 3.1 & Postman export</span>
+                </li>
+              </ul>
+            </div>
+            <Link
+              href="/signup"
+              className="mt-8 block w-full text-center rounded-xl border border-slate-700 bg-slate-800/80 py-3 text-xs font-semibold text-white hover:bg-slate-700 transition-colors"
+            >
+              Start Free
+            </Link>
+          </div>
+
+          {/* Plan 2: Pro (Featured) */}
+          <div className="rounded-2xl border-2 border-indigo-500 bg-gradient-to-b from-indigo-950/40 to-slate-900/80 p-8 shadow-2xl shadow-indigo-500/20 flex flex-col justify-between relative">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-3.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider shadow-md">
+              Most Popular
+            </div>
+            <div>
+              <div className="text-xs font-mono font-semibold uppercase text-indigo-400 mb-2">Team Pro</div>
+              <div className="flex items-baseline gap-1 mb-4">
+                <span className="text-4xl font-extrabold text-white">$49</span>
+                <span className="text-xs text-slate-400">/ team / month</span>
+              </div>
+              <p className="text-xs text-slate-200 leading-relaxed mb-6">
+                For fast-shipping product teams automating regression testing and PR contract blocking.
+              </p>
+              <ul className="space-y-3 text-xs text-slate-200">
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-cyan-400" />
+                  <span>Up to 15 connected repositories</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-cyan-400" />
+                  <span>Unlimited endpoints tracked</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-cyan-400" />
+                  <span>Claude 3.5 Sonnet Reasoning Engine</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-cyan-400" />
+                  <span>Automated Playwright & Jest generation</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-cyan-400" />
+                  <span>GitHub PR Checks Bot Merge Blocker</span>
+                </li>
+              </ul>
+            </div>
+            <Link
+              href="/signup"
+              className="mt-8 block w-full text-center rounded-xl bg-indigo-600 py-3 text-xs font-semibold text-white shadow-lg shadow-indigo-600/40 hover:bg-indigo-500 transition-colors"
+            >
+              Start 14-Day Free Trial
+            </Link>
+          </div>
+
+          {/* Plan 3: Enterprise */}
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 flex flex-col justify-between hover:border-slate-700 transition-all">
+            <div>
+              <div className="text-xs font-mono font-semibold uppercase text-slate-400 mb-2">Enterprise Custom</div>
+              <div className="flex items-baseline gap-1 mb-4">
+                <span className="text-4xl font-extrabold text-white">Custom</span>
+                <span className="text-xs text-slate-400">/ annual billing</span>
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed mb-6">
+                Regulated microservices requiring self-hosted VPC agents, custom CMKs, and dedicated SLA support.
+              </p>
+              <ul className="space-y-3 text-xs text-slate-300">
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-emerald-400" />
+                  <span>Unlimited repositories & microservices</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-emerald-400" />
+                  <span>Dedicated VPC PrivateLink deployment</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-emerald-400" />
+                  <span>Custom KMS CMK Encryption Keys</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-emerald-400" />
+                  <span>SOC2 Type II, HIPAA & GDPR BAAs</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-emerald-400" />
+                  <span>99.99% Uptime SLA & 24/7 Dedicated Support</span>
+                </li>
+              </ul>
+            </div>
+            <a
+              href="mailto:muffasirkhan@docupulse.tech?subject=Enterprise%20Inquiry%20-%20DocuPulse"
+              className="mt-8 block w-full text-center rounded-xl border border-slate-700 bg-slate-800/80 py-3 text-xs font-semibold text-white hover:bg-slate-700 transition-colors"
+            >
+              Contact Enterprise Sales
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* Security & Compliance Callout */}
@@ -348,7 +491,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Corporate Footer with mudassiralladatkhan@docupulse.tech */}
+      {/* Corporate Footer with muffasirkhan@docupulse.tech */}
       <footer className="border-t border-slate-800/80 bg-slate-950 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
@@ -361,7 +504,7 @@ export default function LandingPage() {
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              Autonomous AI-driven API documentation & integration testing powered by Amazon Bedrock.
+              Autonomous developer platform for API documentation & integration testing powered by Anthropic Claude 3.5 Sonnet.
             </p>
           </div>
 
@@ -370,13 +513,19 @@ export default function LandingPage() {
               <Mail className="h-4 w-4 text-indigo-400" />
               <span>Contact:</span>
               <a
-                href="mailto:mudassiralladatkhan@docupulse.tech"
+                href="mailto:muffasirkhan@docupulse.tech"
                 className="text-indigo-400 hover:underline hover:text-indigo-300"
               >
-                mudassiralladatkhan@docupulse.tech
+                muffasirkhan@docupulse.tech
               </a>
             </div>
             <div className="flex items-center gap-4">
+              <Link href="/privacy" className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="hover:text-white transition-colors">
+                Terms of Service
+              </Link>
               <Link href="/login" className="hover:text-white transition-colors">
                 Sign In
               </Link>
@@ -392,14 +541,14 @@ export default function LandingPage() {
 
         <div className="max-w-7xl mx-auto mt-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            &copy; {new Date().getFullYear()} DocuPulse Inc. All rights reserved. Built with Next.js 14 & Amazon Bedrock.
+            &copy; {new Date().getFullYear()} DocuPulse Inc. All rights reserved. Powered by Anthropic Claude 3.5 Sonnet.
           </div>
           <div className="flex items-center gap-4">
             <span className="text-slate-400">SOC2 Certified</span>
             <span className="text-slate-400">&bull;</span>
             <span className="text-slate-400">ISO 27001</span>
             <span className="text-slate-400">&bull;</span>
-            <span className="text-slate-400">AWS Bedrock Partner</span>
+            <span className="text-indigo-400 font-semibold">Anthropic Technology Partner</span>
           </div>
         </div>
       </footer>

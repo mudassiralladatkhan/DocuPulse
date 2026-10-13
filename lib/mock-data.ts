@@ -43,7 +43,7 @@ export interface ActivityLog {
   branch: string;
   event: "AST_PARSING" | "SPEC_GENERATED" | "TESTS_SYNTHESIZED" | "S3_PUBLISHED" | "CI_VERIFIED";
   message: string;
-  awsService: "Amazon Bedrock" | "AWS Lambda" | "Amazon S3" | "API Gateway";
+  awsService: "Anthropic Claude API" | "Amazon Bedrock" | "AWS Lambda" | "Amazon S3" | "API Gateway";
   status: "success" | "in_progress" | "warning";
   tokensUsed?: number;
   durationMs?: number;
@@ -96,7 +96,7 @@ export const initialRepositories: Repository[] = [
     status: "synced",
     testCoverage: 98.2,
     framework: "Go Fiber",
-    bedrockModel: "anthropic.claude-3-5-sonnet",
+    bedrockModel: "claude-3-5-sonnet-20241022",
     autoPrEnabled: true,
     webhookStatus: "active",
     recentCommit: {
@@ -116,7 +116,7 @@ export const initialRepositories: Repository[] = [
     status: "synced",
     testCoverage: 96.5,
     framework: "FastAPI",
-    bedrockModel: "anthropic.claude-3-5-sonnet",
+    bedrockModel: "claude-3-5-sonnet-20241022",
     autoPrEnabled: true,
     webhookStatus: "active",
     recentCommit: {
@@ -136,7 +136,7 @@ export const initialRepositories: Repository[] = [
     status: "synced",
     testCoverage: 91.0,
     framework: "Next.js",
-    bedrockModel: "amazon.titan-text-premier-v1",
+    bedrockModel: "claude-3-5-haiku-20241022",
     autoPrEnabled: false,
     webhookStatus: "active",
     recentCommit: {
@@ -156,13 +156,13 @@ export const initialRepositories: Repository[] = [
     status: "syncing",
     testCoverage: 89.4,
     framework: "Express",
-    bedrockModel: "anthropic.claude-3-5-sonnet",
+    bedrockModel: "claude-3-5-sonnet-20241022",
     autoPrEnabled: true,
     webhookStatus: "active",
     recentCommit: {
       hash: "45f099c",
       message: "feat: telemetry ingestion pipeline for telemetry v3 payload",
-      author: "mudassir",
+      author: "muffasir",
       timestamp: "Just now",
     },
   },
@@ -176,7 +176,7 @@ export const initialRepositories: Repository[] = [
     status: "synced",
     testCoverage: 95.1,
     framework: "Spring Boot",
-    bedrockModel: "anthropic.claude-3-5-sonnet",
+    bedrockModel: "claude-3-5-sonnet-20241022",
     autoPrEnabled: true,
     webhookStatus: "active",
     recentCommit: {
@@ -206,11 +206,11 @@ export const initialActivityLogs: ActivityLog[] = [
     repo: "acme-corp/payment-service",
     branch: "main",
     event: "SPEC_GENERATED",
-    message: "Bedrock Claude 3.5 Sonnet generated OpenAPI 3.1 schema for POST /api/v1/payments/stripe/webhook",
-    awsService: "Amazon Bedrock",
+    message: "Claude 3.5 Sonnet generated OpenAPI 3.1 schema for POST /api/v1/payments/stripe/webhook",
+    awsService: "Anthropic Claude API",
     status: "success",
     tokensUsed: 1420,
-    durationMs: 820,
+    durationMs: 620,
   },
   {
     id: "log-3",
@@ -218,11 +218,11 @@ export const initialActivityLogs: ActivityLog[] = [
     repo: "acme-corp/payment-service",
     branch: "main",
     event: "TESTS_SYNTHESIZED",
-    message: "Generated 6 Playwright & Jest e2e integration test cases with mock signatures",
-    awsService: "Amazon Bedrock",
+    message: "Synthesized 6 Playwright & Jest e2e integration test cases with mock signatures",
+    awsService: "Anthropic Claude API",
     status: "success",
     tokensUsed: 2180,
-    durationMs: 1140,
+    durationMs: 940,
   },
   {
     id: "log-4",
@@ -252,11 +252,11 @@ export const initialActivityLogs: ActivityLog[] = [
     repo: "acme-corp/user-identity-api",
     branch: "release/v2.4",
     event: "SPEC_GENERATED",
-    message: "Synchronized OAuth2 scopes definition into Postman Collection 2.1 JSON",
-    awsService: "Amazon Bedrock",
+    message: "Synchronized OAuth2 scopes definition into Postman Collection 2.1 JSON via Claude 3.5 Sonnet",
+    awsService: "Anthropic Claude API",
     status: "success",
     tokensUsed: 890,
-    durationMs: 490,
+    durationMs: 410,
   },
 ];
 
@@ -547,15 +547,15 @@ export const enterpriseArchitectureNodes = [
   },
   {
     id: "bedrock",
-    title: "4. Amazon Bedrock AI Models",
-    category: "Generative AI",
+    title: "4. Anthropic Claude 3.5 Sonnet Engine",
+    category: "AI Code Reasoning",
     icon: "Bot",
-    color: "from-pink-600 to-amber-500",
-    description: "Claude 3.5 Sonnet & Titan generate OpenAPI 3.1 specs, Postman collections, and executable integration tests.",
-    awsEquivalent: "Amazon Bedrock Foundation Models",
-    status: "Multi-Region Redundancy",
-    throughput: "1.2s inference",
-    badge: "Autonomous Agent",
+    color: "from-indigo-600 to-amber-500",
+    description: "Claude 3.5 Sonnet parses route AST trees, extracts Zod/Pydantic schemas, and synthesizes 100% boundary-checked integration tests.",
+    awsEquivalent: "Anthropic Claude API (api.anthropic.com) + VPC Hybrid",
+    status: "Native Direct API",
+    throughput: "680ms inference",
+    badge: "Direct Claude API",
   },
   {
     id: "s3",

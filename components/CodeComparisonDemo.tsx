@@ -50,7 +50,7 @@ billingRouter.post('/invoices/create', async (req: Request, res: Response) => {
   "info": {
     "title": "Billing & Invoicing Microservice",
     "version": "2.4.0",
-    "x-generator": "Amazon Bedrock (Claude 3.5 Sonnet)"
+    "x-generator": "Anthropic Claude 3.5 Sonnet (api.anthropic.com/v1/messages)"
   },
   "paths": {
     "/api/v1/invoices/create": {
@@ -100,7 +100,7 @@ billingRouter.post('/invoices/create', async (req: Request, res: Response) => {
 }`;
 
   const generatedTest = `// tests/integration/invoices.spec.ts
-// Synthesized by DocuPulse Agent via Amazon Bedrock
+// Synthesized by DocuPulse Agent via Anthropic Claude 3.5 Sonnet
 import { test, expect } from '@playwright/test';
 
 test.describe('API Contract Verification: POST /api/v1/invoices/create', () => {
@@ -223,13 +223,13 @@ test.describe('API Contract Verification: POST /api/v1/invoices/create', () => {
               {activeTab === "source"
                 ? "Developer commit input: routes/billing.ts"
                 : activeTab === "openapi"
-                ? "Amazon Bedrock Output: Generated OpenAPI 3.1.0 JSON"
-                : "Amazon Bedrock Output: Playwright TypeScript Test Suite"}
+                ? "Anthropic Claude 3.5 Sonnet Output: Generated OpenAPI 3.1.0 JSON"
+                : "Anthropic Claude 3.5 Sonnet Output: Playwright TypeScript Test Suite"}
             </span>
           </div>
           <span className="text-[11px] text-emerald-400 flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            Verified AWS Native Spec
+            Verified Claude 3.5 Contract
           </span>
         </div>
 

@@ -33,7 +33,7 @@ export function Navbar() {
                 Docu<span className="text-indigo-400">Pulse</span>
               </span>
               <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 text-[10px] font-semibold text-indigo-300 border border-indigo-500/20">
-                AWS AI
+                Claude 3.5 Sonnet
               </span>
             </div>
           </div>
@@ -48,11 +48,17 @@ export function Navbar() {
             Features
           </Link>
           <Link
+            href="#pricing"
+            className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
+          >
+            Pricing
+          </Link>
+          <Link
             href="#architecture"
             className="flex items-center gap-1.5 text-sm font-medium text-slate-300 hover:text-white transition-colors"
           >
             <Cpu className="h-4 w-4 text-indigo-400" />
-            AWS Architecture
+            Architecture
           </Link>
           <Link
             href="#specs-demo"
@@ -116,12 +122,19 @@ export function Navbar() {
               Features
             </Link>
             <Link
+              href="#pricing"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-base font-medium text-slate-300 hover:text-white"
+            >
+              Pricing
+            </Link>
+            <Link
               href="#architecture"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center gap-2 text-base font-medium text-slate-300 hover:text-white"
             >
               <Cpu className="h-4 w-4 text-indigo-400" />
-              AWS Architecture
+              Architecture
             </Link>
             <Link
               href="#specs-demo"

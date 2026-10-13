@@ -307,14 +307,14 @@ export default function SignupPage() {
           {/* Security footnote */}
           <div className="flex items-center justify-center gap-2 text-center text-xs text-slate-400">
             <ShieldCheck className="h-4 w-4 text-emerald-400" />
-            <span>AWS Bedrock KMS-Encrypted &bull; SOC2 Certified</span>
+            <span>Anthropic Claude 3.5 Sonnet &bull; SOC2 Certified</span>
           </div>
         </div>
       </main>
 
       {/* Footer */}
       <footer className="py-4 text-center text-xs text-slate-400 border-t border-slate-900">
-        &copy; {new Date().getFullYear()} DocuPulse. Inquiries: mudassiralladatkhan@docupulse.tech
+        &copy; {new Date().getFullYear()} DocuPulse. Inquiries: muffasirkhan@docupulse.tech
       </footer>
     </div>
   );

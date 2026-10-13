@@ -28,11 +28,18 @@ export function LiveActivityFeed({ limit = 6, showControls = true }: LiveActivit
 
   const getServiceBadge = (service: ActivityLog["awsService"]) => {
     switch (service) {
+      case "Anthropic Claude API":
+        return (
+          <span className="inline-flex items-center gap-1 rounded bg-indigo-500/10 px-2 py-0.5 text-[10px] font-semibold text-indigo-300 border border-indigo-500/20">
+            <Bot className="h-3 w-3 text-indigo-400" />
+            Claude 3.5 Sonnet
+          </span>
+        );
       case "Amazon Bedrock":
         return (
           <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-400 border border-amber-500/20">
             <Bot className="h-3 w-3" />
-            Bedrock Claude
+            Claude API
           </span>
         );
       case "AWS Lambda":
@@ -92,11 +99,11 @@ export function LiveActivityFeed({ limit = 6, showControls = true }: LiveActivit
         repo: "acme-corp/payment-service",
         branch: "feature/crypto-settlement",
         event: "SPEC_GENERATED",
-        message: "Amazon Bedrock generated OpenAPI 3.1 schema for POST /api/v1/settlement/execute",
-        awsService: "Amazon Bedrock",
+        message: "Claude 3.5 Sonnet generated OpenAPI 3.1 schema for POST /api/v1/settlement/execute",
+        awsService: "Anthropic Claude API",
         status: "success",
         tokensUsed: 1980,
-        durationMs: 910,
+        durationMs: 710,
       },
       {
         id: "log-" + Date.now() + "-3",
@@ -104,11 +111,11 @@ export function LiveActivityFeed({ limit = 6, showControls = true }: LiveActivit
         repo: "acme-corp/payment-service",
         branch: "feature/crypto-settlement",
         event: "TESTS_SYNTHESIZED",
-        message: "Bedrock synthesized 8 automated Jest contract test cases with 100% boundary checks",
-        awsService: "Amazon Bedrock",
+        message: "Claude 3.5 Sonnet synthesized 8 automated Jest contract test cases with 100% boundary checks",
+        awsService: "Anthropic Claude API",
         status: "success",
         tokensUsed: 2450,
-        durationMs: 1320,
+        durationMs: 980,
       },
       {
         id: "log-" + Date.now() + "-4",
@@ -176,12 +183,12 @@ export function LiveActivityFeed({ limit = 6, showControls = true }: LiveActivit
                 All
               </button>
               <button
-                onClick={() => setFilter("Bedrock")}
+                onClick={() => setFilter("Claude")}
                 className={`px-2 py-0.5 rounded font-medium transition-colors ${
-                  filter === "Bedrock" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
+                  filter === "Claude" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
                 }`}
               >
-                Bedrock
+                Claude 3.5
               </button>
               <button
                 onClick={() => setFilter("Lambda")}
