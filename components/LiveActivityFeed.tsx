@@ -148,13 +148,16 @@ export function LiveActivityFeed({ limit = 6, showControls = true }: LiveActivit
             <Terminal className="h-4 w-4" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm font-semibold text-white">
                 Live System Activity Log
               </h3>
               <span className="flex h-2 w-2 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span className="rounded-full bg-slate-800/90 px-2 py-0.5 text-[10px] font-mono text-slate-400 border border-slate-700/80">
+                Simulated Demo Data
               </span>
             </div>
             <p className="text-xs text-slate-400">
