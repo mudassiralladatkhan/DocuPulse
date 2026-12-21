@@ -19,8 +19,8 @@ import {
 } from "lucide-react";
 
 export default function SettingsPage() {
-  const [anthropicApiKey, setAnthropicApiKey] = useState("sk-ant-api03-live_99a8182b0e9f193c7d6e5a4b3c2d1e0f");
-  const [selectedModel, setSelectedModel] = useState("claude-3-5-sonnet-20241022");
+  const [bedrockRegion, setBedrockRegion] = useState("us-east-1");
+  const [selectedModel, setSelectedModel] = useState("anthropic.claude-3-5-sonnet-20241022-v2:0");
   const [awsRoleArn, setAwsRoleArn] = useState("arn:aws:iam::123456789012:role/DocuPulseExecutionRole");
   const [s3BucketName, setS3BucketName] = useState("docupulse-specs-acme-prod-useast1");
   const [kmsKeyArn, setKmsKeyArn] = useState("arn:aws:kms:us-east-1:123456789012:key/cmk-99120-claude-docs");
@@ -56,7 +56,7 @@ export default function SettingsPage() {
             AI Engine & Cloud Settings
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Configure Anthropic Claude first-party API keys, model tiers, IAM cross-account roles, and S3 spec vaults.
+            Configure Amazon Bedrock foundation models, AWS IAM cross-account roles, and S3 spec vaults.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export default function SettingsPage() {
       </div>
 
       <form onSubmit={handleSaveSettings} className="space-y-6">
-        {/* Section 1: Anthropic First-Party API Credentials */}
+        {/* Section 1: Amazon Bedrock Engine */}
         <div className="rounded-2xl border border-indigo-500/30 bg-slate-900/90 backdrop-blur-xl p-6 space-y-4 shadow-xl">
           <div className="flex items-center gap-3 pb-3 border-b border-slate-800">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
@@ -86,14 +86,14 @@ export default function SettingsPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-white">
-                  Anthropic First-Party API Engine (Claude Console)
+                  Amazon Bedrock Foundation Model Engine
                 </h3>
                 <span className="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] font-bold text-indigo-300">
                   Primary
                 </span>
               </div>
               <p className="text-xs text-slate-400">
-                Direct integration with Anthropic Claude API for AST decompilation, spec translation, and test synthesis
+                Native integration with Amazon Bedrock Runtime for AST decompilation, spec translation, and test synthesis
               </p>
             </div>
           </div>
@@ -101,34 +101,36 @@ export default function SettingsPage() {
           <div className="space-y-4">
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                Anthropic API Key (from Claude Console)
+                AWS Bedrock Region (PrivateLink Endpoint)
               </label>
-              <input
-                type="password"
-                value={anthropicApiKey}
-                onChange={(e) => setAnthropicApiKey(e.target.value)}
-                placeholder="sk-ant-api03-..."
+              <select
+                value={bedrockRegion}
+                onChange={(e) => setBedrockRegion(e.target.value)}
                 className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs font-mono text-white focus:border-indigo-500 focus:outline-none"
-              />
+              >
+                <option value="us-east-1">us-east-1 (US East - N. Virginia)</option>
+                <option value="us-west-2">us-west-2 (US West - Oregon)</option>
+                <option value="eu-west-1">eu-west-1 (Europe - Ireland)</option>
+              </select>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                Target Claude Foundation Model
+                Target Amazon Bedrock Foundation Model
               </label>
               <select
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value)}
                 className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs font-mono text-white focus:border-indigo-500 focus:outline-none"
               >
-                <option value="claude-3-5-sonnet-20241022">
-                  claude-3-5-sonnet-20241022 (Default - Unmatched Code Reasoning & AST Contract Ingestion)
+                <option value="anthropic.claude-3-5-sonnet-20241022-v2:0">
+                  anthropic.claude-3-5-sonnet-20241022-v2:0 (Default - Code Reasoning &amp; AST Contract Ingestion)
                 </option>
-                <option value="claude-3-5-haiku-20241022">
-                  claude-3-5-haiku-20241022 (High-Throughput Sub-Second Route Drift Checks)
+                <option value="anthropic.claude-3-5-haiku-20241022-v1:0">
+                  anthropic.claude-3-5-haiku-20241022-v1:0 (High-Throughput Sub-Second Route Drift Checks)
                 </option>
-                <option value="claude-3-opus-20240229">
-                  claude-3-opus-20240229 (Complex Multi-Repo Monolith Architecture Synthesis)
+                <option value="amazon.titan-text-premier-v1:0">
+                  amazon.titan-text-premier-v1:0 (Amazon Titan Premier Text Synthesis)
                 </option>
               </select>
             </div>
@@ -136,10 +138,10 @@ export default function SettingsPage() {
             <div className="rounded-lg bg-indigo-950/20 p-3 border border-indigo-500/20 text-xs text-slate-300 font-mono space-y-1">
               <div className="text-indigo-400 font-semibold flex items-center gap-1.5">
                 <Check className="h-3.5 w-3.5 text-emerald-400" />
-                Anthropic Zero-Retention Commercial API Active:
+                Amazon Bedrock PrivateLink Zero-Retention Active:
               </div>
               <div className="text-slate-400 text-[11px]">
-                Customer prompts and AST snippets sent to api.anthropic.com are never retained or used for model retraining.
+                Customer prompts and AST snippets are invoked via AWS Bedrock Runtime inside your VPC and are never retained or used for model training.
               </div>
             </div>
           </div>

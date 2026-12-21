@@ -43,7 +43,7 @@ export default function TermsOfServicePage() {
           <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
             <h2 className="text-lg font-bold text-white">1. Acceptance of Terms</h2>
             <p>
-              By accessing or using the DocuPulse platform (&quot;DocuPulse&quot;), including connecting repositories via GitHub or GitLab, executing CLI tools, or utilizing our Claude 3.5 Sonnet autonomous agents, you agree to be bound by these Terms of Service.
+              By accessing or using the DocuPulse platform (&quot;DocuPulse&quot;), including connecting repositories via GitHub or GitLab, executing CLI tools, or utilizing our Amazon Bedrock autonomous agents, you agree to be bound by these Terms of Service.
             </p>
           </section>
 
@@ -58,9 +58,9 @@ export default function TermsOfServicePage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-white">3. Third-Party AI Services & API Terms</h2>
+            <h2 className="text-lg font-bold text-white">3. Amazon Bedrock &amp; AI Services</h2>
             <p>
-              DocuPulse interfaces with Anthropic&apos;s Claude API to perform AST analysis and test code compilation. Customers agree to comply with Anthropic&apos;s Acceptable Use Policy. DocuPulse does not permit the generation of malicious exploit scripts, vulnerability fuzzing targeting third parties without authorization, or activities violating applicable cyber laws.
+              DocuPulse interfaces with Amazon Bedrock foundation models to perform AST analysis and test code compilation. Customers agree to comply with AWS Service Terms and Acceptable Use Policies. DocuPulse does not permit the generation of malicious exploit scripts, vulnerability fuzzing targeting third parties without authorization, or activities violating applicable cyber laws.
             </p>
           </section>
 

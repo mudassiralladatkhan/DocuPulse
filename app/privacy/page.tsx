@@ -54,19 +54,19 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-white">2. Anthropic Commercial API Data Protection</h2>
+            <h2 className="text-lg font-bold text-white">2. Amazon Bedrock Data Protection</h2>
             <p>
-              DocuPulse leverages the Anthropic Claude API (specifically Claude 3.5 Sonnet and Claude 3.5 Haiku) for AST route decompilation and test synthesis. All data transmitted to Anthropic via our platform is governed by Anthropic&apos;s Commercial Terms of Service:
+              DocuPulse leverages foundation models on Amazon Bedrock (including Claude 3.5 Sonnet) for AST route decompilation and test synthesis. All inference traffic is governed by AWS Service Terms and executes within your AWS boundary:
             </p>
             <ul className="list-disc pl-5 space-y-2 text-slate-300">
               <li>
-                <strong>No Model Training:</strong> Anthropic does not use customer inputs (source code, route definitions, schemas) or outputs to train its generative models.
+                <strong>No Model Training:</strong> Amazon Bedrock does not use customer inputs (source code, route definitions, schemas) or outputs to train base models.
               </li>
               <li>
-                <strong>Encrypted In-Transit & At-Rest:</strong> All inference requests are transmitted over TLS 1.3 strict encryption.
+                <strong>Encrypted In-Transit & At-Rest:</strong> All inference requests are transmitted over TLS 1.3 and AWS PrivateLink.
               </li>
               <li>
-                <strong>Zero Prompt Retention:</strong> Prompts and completions are processed in volatile memory and purged following response completion.
+                <strong>Zero Prompt Retention:</strong> Prompts and completions are processed in volatile memory and are never persisted by DocuPulse.
               </li>
             </ul>
           </section>
@@ -88,9 +88,9 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-white">4. Compliance & Security Standards</h2>
+            <h2 className="text-lg font-bold text-white">4. Security Architecture &amp; Controls</h2>
             <p>
-              DocuPulse infrastructure is architected in accordance with SOC2 Type II, ISO 27001, and GDPR guidelines. All persistent credentials and webhook secrets are encrypted with AWS KMS Customer Managed Keys (CMK) utilizing AES-256 encryption.
+              DocuPulse infrastructure is built for AWS PrivateLink isolation and least-privilege IAM access controls. All persistent credentials and webhook secrets are encrypted with AWS KMS Customer Managed Keys (CMK) utilizing AES-256 encryption.
             </p>
           </section>
 

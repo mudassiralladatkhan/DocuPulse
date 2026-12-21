@@ -69,5 +69,5 @@ npm run start
 
 ## 🛡️ Enterprise Security & Contact
 - **Encryption**: AES-256 KMS Customer Managed Keys (CMK)
-- **Compliance**: SOC2 Type II, HIPAA, ISO 27001
+- **Security Architecture**: Built for AWS PrivateLink & least-privilege IAM
 - **Contact**: `muffasirkhan@docupulse.tech`

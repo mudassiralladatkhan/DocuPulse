@@ -33,7 +33,7 @@ export function Navbar() {
                 Docu<span className="text-indigo-400">Pulse</span>
               </span>
               <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 text-[10px] font-semibold text-indigo-300 border border-indigo-500/20">
-                Claude 3.5 Sonnet
+                Amazon Bedrock
               </span>
             </div>
           </div>

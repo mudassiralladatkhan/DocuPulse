@@ -138,7 +138,7 @@ export function ArchitectureMap() {
                       {getIcon(node.icon)}
                     </div>
                     <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-                      Step 0{index + 1}
+                      Step {index + 1}
                     </span>
                   </div>
 
@@ -212,7 +212,7 @@ export function ArchitectureMap() {
                 AWS CloudFormation / CDK Infrastructure Spec:
               </div>
               <div className="text-slate-400">
-                Type: <span className="text-amber-300">"AWS::{selectedNode.id === 'bedrock' ? 'Bedrock::Agent' : selectedNode.id === 'lambda' ? 'Lambda::Function' : selectedNode.id === 's3' ? 'S3::Bucket' : 'ApiGatewayV2::Api'}"</span>
+                Type: <span className="text-amber-300">{`"AWS::${selectedNode.id === 'bedrock' ? 'Bedrock::Agent' : selectedNode.id === 'lambda' ? 'Lambda::Function' : selectedNode.id === 's3' ? 'S3::Bucket' : selectedNode.id === 'github' ? 'CodeStarConnections::Connection' : selectedNode.id === 'cicd' ? 'Events::Rule' : 'ApiGatewayV2::Api'}"`}</span>
               </div>
               <div className="text-slate-400">
                 SecurityPolicy: <span className="text-emerald-300">"TLS_1_3_STRICT"</span> | Encryption: <span className="text-emerald-300">"AWS_KMS_CMK"</span>
@@ -231,8 +231,8 @@ export function ArchitectureMap() {
               </p>
             </div>
             <div className="mt-3 pt-2 border-t border-indigo-900/40 flex items-center justify-between text-[11px] text-indigo-400">
-              <span>SOC2 Type II & HIPAA</span>
-              <span>ISO 27001</span>
+              <span>AWS PrivateLink</span>
+              <span>Least-Privilege IAM</span>
             </div>
           </div>
         </div>

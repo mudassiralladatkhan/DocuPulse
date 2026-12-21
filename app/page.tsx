@@ -42,7 +42,7 @@ export default function LandingPage() {
         {/* Release badge */}
         <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-950/40 px-3.5 py-1.5 text-xs font-semibold text-indigo-300 backdrop-blur-md mb-8 hover:border-indigo-400 transition-colors">
           <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
-          <span>DocuPulse 2.0 Powered by Anthropic Claude 3.5 Sonnet</span>
+          <span>DocuPulse 2.0 Powered by Amazon Bedrock</span>
           <span className="h-1 w-1 rounded-full bg-indigo-400"></span>
           <span className="text-slate-400">Read Specs &rarr;</span>
         </div>
@@ -57,7 +57,7 @@ export default function LandingPage() {
 
         {/* Subtitle */}
         <p className="mt-6 text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-          The autonomous developer platform powered by Anthropic Claude 3.5 Sonnet. When you push code, Claude background agents decompile AST route changes, generate live OpenAPI 3.1 specs, and synthesize full Playwright integration tests directly in your CI/CD pipeline.
+          The autonomous developer platform powered by Amazon Bedrock. When you push code, Bedrock background agents decompile AST route changes, generate live OpenAPI 3.1 specs, and synthesize full Playwright integration tests directly in your CI/CD pipeline.
         </p>
 
         {/* Hero CTAs */}
@@ -86,11 +86,11 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle className="h-4 w-4 text-emerald-400" />
-            <span>Anthropic Claude 3.5 Sonnet Engine</span>
+            <span>Amazon Bedrock (Claude 3.5 Sonnet)</span>
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle className="h-4 w-4 text-emerald-400" />
-            <span>SOC2 Type II & Zero Model Training</span>
+            <span>Built for AWS PrivateLink & Zero Model Training</span>
           </div>
         </div>
 
@@ -184,11 +184,11 @@ export default function LandingPage() {
                   Agentic Test Generation
                 </h3>
                 <span className="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] font-bold text-indigo-300 uppercase">
-                  Claude 3.5 Sonnet
+                  Amazon Bedrock
                 </span>
               </div>
               <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                Anthropic Claude 3.5 Sonnet infers edge cases, authentication matrices, payload boundaries, and race conditions. Instantly compiles Jest, Playwright, and PyTest suites that run before merge.
+                Claude 3.5 Sonnet on Amazon Bedrock infers edge cases, authentication matrices, payload boundaries, and race conditions. Instantly compiles Jest, Playwright, and PyTest suites that run before merge.
               </p>
             </div>
             <ul className="space-y-2.5 pt-4 border-t border-indigo-900/50 text-xs text-slate-200 font-mono">
@@ -231,7 +231,7 @@ export default function LandingPage() {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle className="h-3.5 w-3.5 text-emerald-400" />
-                SOC2 Type II, HIPAA & GDPR Ready
+                Built for AWS PrivateLink &amp; least-privilege IAM
               </li>
             </ul>
           </div>
@@ -386,7 +386,7 @@ export default function LandingPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400" />
-                  <span>SOC2 Type II, HIPAA & GDPR BAAs</span>
+                  <span>AWS PrivateLink &amp; least-privilege IAM</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-emerald-400" />
@@ -504,7 +504,7 @@ export default function LandingPage() {
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              Autonomous developer platform for API documentation & integration testing powered by Anthropic Claude 3.5 Sonnet.
+              Autonomous developer platform for API documentation & integration testing powered by Amazon Bedrock.
             </p>
           </div>
 
@@ -541,14 +541,14 @@ export default function LandingPage() {
 
         <div className="max-w-7xl mx-auto mt-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            &copy; {new Date().getFullYear()} DocuPulse Inc. All rights reserved. Powered by Anthropic Claude 3.5 Sonnet.
+            &copy; {new Date().getFullYear()} DocuPulse Inc. All rights reserved. Powered by Amazon Bedrock.
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-slate-400">SOC2 Certified</span>
+            <span className="text-slate-400">Built for AWS PrivateLink</span>
             <span className="text-slate-400">&bull;</span>
-            <span className="text-slate-400">ISO 27001</span>
+            <span className="text-slate-400">Least-Privilege IAM</span>
             <span className="text-slate-400">&bull;</span>
-            <span className="text-indigo-400 font-semibold">Anthropic Technology Partner</span>
+            <span className="text-indigo-400 font-semibold">Powered by Amazon Bedrock</span>
           </div>
         </div>
       </footer>

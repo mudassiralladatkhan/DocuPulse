@@ -43,7 +43,7 @@ export interface ActivityLog {
   branch: string;
   event: "AST_PARSING" | "SPEC_GENERATED" | "TESTS_SYNTHESIZED" | "S3_PUBLISHED" | "CI_VERIFIED";
   message: string;
-  awsService: "Anthropic Claude API" | "Amazon Bedrock" | "AWS Lambda" | "Amazon S3" | "API Gateway";
+  awsService: "Amazon Bedrock" | "AWS Lambda" | "Amazon S3" | "API Gateway";
   status: "success" | "in_progress" | "warning";
   tokensUsed?: number;
   durationMs?: number;
@@ -206,8 +206,8 @@ export const initialActivityLogs: ActivityLog[] = [
     repo: "acme-corp/payment-service",
     branch: "main",
     event: "SPEC_GENERATED",
-    message: "Claude 3.5 Sonnet generated OpenAPI 3.1 schema for POST /api/v1/payments/stripe/webhook",
-    awsService: "Anthropic Claude API",
+    message: "Amazon Bedrock (Claude 3.5 Sonnet) generated OpenAPI 3.1 schema for POST /api/v1/payments/stripe/webhook",
+    awsService: "Amazon Bedrock",
     status: "success",
     tokensUsed: 1420,
     durationMs: 620,
@@ -218,8 +218,8 @@ export const initialActivityLogs: ActivityLog[] = [
     repo: "acme-corp/payment-service",
     branch: "main",
     event: "TESTS_SYNTHESIZED",
-    message: "Synthesized 6 Playwright & Jest e2e integration test cases with mock signatures",
-    awsService: "Anthropic Claude API",
+    message: "Amazon Bedrock synthesized 6 Playwright & Jest e2e integration test cases with mock signatures",
+    awsService: "Amazon Bedrock",
     status: "success",
     tokensUsed: 2180,
     durationMs: 940,
@@ -252,8 +252,8 @@ export const initialActivityLogs: ActivityLog[] = [
     repo: "acme-corp/user-identity-api",
     branch: "release/v2.4",
     event: "SPEC_GENERATED",
-    message: "Synchronized OAuth2 scopes definition into Postman Collection 2.1 JSON via Claude 3.5 Sonnet",
-    awsService: "Anthropic Claude API",
+    message: "Synchronized OAuth2 scopes definition into Postman Collection 2.1 JSON via Amazon Bedrock",
+    awsService: "Amazon Bedrock",
     status: "success",
     tokensUsed: 890,
     durationMs: 410,
@@ -547,15 +547,15 @@ export const enterpriseArchitectureNodes = [
   },
   {
     id: "bedrock",
-    title: "4. Anthropic Claude 3.5 Sonnet Engine",
+    title: "4. Amazon Bedrock Reasoning Engine",
     category: "AI Code Reasoning",
     icon: "Bot",
     color: "from-indigo-600 to-amber-500",
-    description: "Claude 3.5 Sonnet parses route AST trees, extracts Zod/Pydantic schemas, and synthesizes 100% boundary-checked integration tests.",
-    awsEquivalent: "Anthropic Claude API (api.anthropic.com) + VPC Hybrid",
-    status: "Native Direct API",
+    description: "Claude 3.5 Sonnet on Amazon Bedrock parses route AST trees, extracts Zod/Pydantic schemas, and synthesizes 100% boundary-checked integration tests.",
+    awsEquivalent: "Amazon Bedrock Runtime (InvokeModel) + VPC PrivateLink",
+    status: "VPC PrivateLink Active",
     throughput: "680ms inference",
-    badge: "Direct Claude API",
+    badge: "Amazon Bedrock",
   },
   {
     id: "s3",

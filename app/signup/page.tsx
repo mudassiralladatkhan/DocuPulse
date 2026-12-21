@@ -307,7 +307,7 @@ export default function SignupPage() {
           {/* Security footnote */}
           <div className="flex items-center justify-center gap-2 text-center text-xs text-slate-400">
             <ShieldCheck className="h-4 w-4 text-emerald-400" />
-            <span>Anthropic Claude 3.5 Sonnet &bull; SOC2 Certified</span>
+            <span>Powered by Amazon Bedrock &bull; Built for AWS PrivateLink</span>
           </div>
         </div>
       </main>
