@@ -78,7 +78,7 @@ export default function TermsOfServicePage() {
             </p>
             <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4 font-mono text-xs text-indigo-300">
               DocuPulse Inc. Legal Team<br />
-              Email: muffasirkhan@docupulse.tech
+              Email: zainkhan@docupulse.tech
             </div>
           </section>
         </div>

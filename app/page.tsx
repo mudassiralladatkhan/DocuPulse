@@ -395,7 +395,7 @@ export default function LandingPage() {
               </ul>
             </div>
             <a
-              href="mailto:muffasirkhan@docupulse.tech?subject=Enterprise%20Inquiry%20-%20DocuPulse"
+              href="mailto:zainkhan@docupulse.tech?subject=Enterprise%20Inquiry%20-%20DocuPulse"
               className="mt-8 block w-full text-center rounded-xl border border-slate-700 bg-slate-800/80 py-3 text-xs font-semibold text-white hover:bg-slate-700 transition-colors"
             >
               Contact Enterprise Sales
@@ -491,7 +491,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Corporate Footer with muffasirkhan@docupulse.tech */}
+      {/* Corporate Footer with zainkhan@docupulse.tech */}
       <footer className="border-t border-slate-800/80 bg-slate-950 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
@@ -513,10 +513,10 @@ export default function LandingPage() {
               <Mail className="h-4 w-4 text-indigo-400" />
               <span>Contact:</span>
               <a
-                href="mailto:muffasirkhan@docupulse.tech"
+                href="mailto:zainkhan@docupulse.tech"
                 className="text-indigo-400 hover:underline hover:text-indigo-300"
               >
-                muffasirkhan@docupulse.tech
+                zainkhan@docupulse.tech
               </a>
             </div>
             <div className="flex items-center gap-4">

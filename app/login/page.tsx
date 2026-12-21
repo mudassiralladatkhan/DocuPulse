@@ -21,7 +21,7 @@ import {
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("mudassir@docupulse.tech");
+  const [email, setEmail] = useState("zainkhan@docupulse.tech");
   const [password, setPassword] = useState("DemoPass123!");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
@@ -155,7 +155,7 @@ export default function LoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="mudassir@docupulse.tech"
+                    placeholder="zainkhan@docupulse.tech"
                     className="w-full rounded-lg border border-slate-700 bg-slate-950 pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                   />
                 </div>
@@ -324,7 +324,7 @@ export default function LoginPage() {
 
       {/* Footer */}
       <footer className="py-4 text-center text-xs text-slate-400 border-t border-slate-900">
-        &copy; {new Date().getFullYear()} DocuPulse. Inquiries: mudassiralladatkhan@docupulse.tech
+        &copy; {new Date().getFullYear()} DocuPulse. Inquiries: zainkhan@docupulse.tech
       </footer>
     </div>
   );

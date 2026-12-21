@@ -314,7 +314,7 @@ export default function SignupPage() {
 
       {/* Footer */}
       <footer className="py-4 text-center text-xs text-slate-400 border-t border-slate-900">
-        &copy; {new Date().getFullYear()} DocuPulse. Inquiries: muffasirkhan@docupulse.tech
+        &copy; {new Date().getFullYear()} DocuPulse. Inquiries: zainkhan@docupulse.tech
       </footer>
     </div>
   );

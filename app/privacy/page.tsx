@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
               For data protection officer (DPO) inquiries, security audits, or data deletion requests, contact us directly at:
             </p>
             <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4 font-mono text-xs text-indigo-300">
-              Email: muffasirkhan@docupulse.tech<br />
+              Email: zainkhan@docupulse.tech<br />
               Subject: Attention: DocuPulse Data Protection Officer
             </div>
           </section>

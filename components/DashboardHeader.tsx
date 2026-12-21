@@ -193,7 +193,7 @@ export function DashboardHeader({ onOpenMobileSidebar }: DashboardHeaderProps) {
               Mudassir Khan
             </span>
             <span className="text-[10px] text-slate-400 font-mono mt-0.5">
-              mudassir@docupulse.tech
+              zainkhan@docupulse.tech
             </span>
           </div>
         </div>
